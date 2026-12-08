@@ -1,0 +1,45 @@
+<h1>Registro de mascotas en la jornada veterinaria</h1>
+
+<div class="formulario">
+  <label>Nombre de la mascota</label>
+  <input type="text" [(ngModel)]="nombre" />
+
+  <label>Peso en kilogramos</label>
+  <input type="number" [(ngModel)]="peso" />
+
+  <label>Especie</label>
+  <select [(ngModel)]="especie">
+    <option value="">Seleccione...</option>
+    <option value="Perro">Perro</option>
+    <option value="Gato">Gato</option>
+    <option value="Conejo">Conejo</option>
+    <option value="Otro">Otro</option>
+  </select>
+
+  @if (error) {
+    <p class="error">{{ error }}</p>
+  }
+
+  <button (click)="registrar()">Registrar</button>
+</div>
+
+<h2>Listado de mascotas</h2>
+
+@for (m of mascotas; track m.id) {
+  <div class="registro">
+    <span>{{ m.nombre }}</span>
+    <span>{{ m.peso }} kg</span>
+    <span>{{ m.especie }}</span>
+    @if (m.peso >= 10) {
+      <strong>Mascota de peso alto</strong>
+    } @else {
+      <strong>Mascota de peso bajo</strong>
+    }
+    <button (click)="eliminar(m.id)">Eliminar</button>
+  </div>
+} @empty {
+  <p>No hay registros disponibles</p>
+}
+
+<h2>Resumen</h2>
+<p>Total: {{ total }} | Mascota de peso alto: {{ pesoAlto }} | Mascota de peso bajo: {{ pesoBajo }}</p>
